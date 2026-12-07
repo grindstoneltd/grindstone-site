@@ -8,6 +8,7 @@ Writes:
 
 Edit the page content below, then run the script; never edit docs/ or index.html by hand.
 """
+import base64
 import datetime
 import json
 import shutil
@@ -90,13 +91,19 @@ EMC = "https://www.emcdirectory.co.uk/"
 EMC_LIVE = True  # live 29 Oct 2026 (Colin: "EMC is live")
 SHOW_EMC_PAGE = True
 # PCB, 3DP and ESS Directory: live on our own app from 5 Nov 2026 (Colin, via Stella: "links to all the directories").
-# No logos yet, so text wordmarks in each brand's dark colour (Stella/brand-family-colours.md); add marks when the logos land.
+# Cube marks (src/*-mark.png, from the directories app) before each wordmark, added 7 Dec 2026.
 PCB = "https://www.pcbdirectory.co.uk/"
 DDP = "https://www.3dpdirectory.co.uk/"
 ESS = "https://www.essdirectory.co.uk/"
-PCB_WM = '<span class="wm-cnc wm-pcb"><span>PCB <b>Directory</b></span></span>'
-DDP_WM = '<span class="wm-cnc wm-3dp"><span>3DP <b>Directory</b></span></span>'
-ESS_WM = '<span class="wm-cnc wm-ess"><span>ESS <b>Directory</b></span></span>'
+def _cube_wm(key, cls, short):
+    data = base64.b64encode((ROOT / f"src/{key}-mark.png").read_bytes()).decode()
+    return (f'<span class="wm-cnc {cls}"><img class="cnc-logo cube-png" alt="" src="data:image/png;base64,{data}">'
+            f'<span>{short} <b>Directory</b></span></span>')
+
+
+PCB_WM = _cube_wm("pcb", "wm-pcb", "PCB")
+DDP_WM = _cube_wm("3dp", "wm-3dp", "3DP")
+ESS_WM = _cube_wm("ess", "wm-ess", "ESS")
 # Moulding Directory, the seventh (live 7 Dec 2026): its 3D M mark (src/moulding-m.svg, Colin-approved) and teal
 MD = "https://www.mouldingdirectory.co.uk/"
 _MD_MARK = re.sub(r"<svg ", '<svg class="cnc-logo" aria-hidden="true" focusable="false" ', (ROOT / "src/moulding-m.svg").read_text(encoding="utf-8").strip(), count=1)
@@ -178,27 +185,27 @@ PAGES = [
         </article>""" if SHOW_EMC_PAGE else "") + """
         <article class="card">
           <span class="kind">Find a PCB manufacturer</span>
-          <h3><a href="{PCB}">""" + PCB_WM + """</a></h3>
+          <h3><a href="{link:pcb-directory}">""" + PCB_WM + """</a></h3>
           <p>UK bare-board PCB manufacturers in one place. Compare them on board type, volume and certification, from fast-turn prototypes to production runs.</p>
-          <div class="card-foot"><a class="ext" href="{PCB}">pcbdirectory.co.uk</a></div>
+          <div class="card-foot"><a class="more" href="{link:pcb-directory}">More about PCB Directory</a><a class="ext" href="{PCB}">pcbdirectory.co.uk</a></div>
         </article>
         <article class="card">
           <span class="kind">Find a 3D printing service</span>
-          <h3><a href="{DDP}">""" + DDP_WM + """</a></h3>
+          <h3><a href="{link:3dp-directory}">""" + DDP_WM + """</a></h3>
           <p>UK 3D printing and additive manufacturing companies in one place. Compare them on process, material and certification, from rapid prototypes to production parts.</p>
-          <div class="card-foot"><a class="ext" href="{DDP}">3dpdirectory.co.uk</a></div>
+          <div class="card-foot"><a class="more" href="{link:3dp-directory}">More about 3DP Directory</a><a class="ext" href="{DDP}">3dpdirectory.co.uk</a></div>
         </article>
         <article class="card">
           <span class="kind">Find an environmental test lab</span>
-          <h3><a href="{ESS}">""" + ESS_WM + """</a></h3>
+          <h3><a href="{link:ess-directory}">""" + ESS_WM + """</a></h3>
           <p>UK environmental test labs in one place, from climatic and vibration testing to IP, salt spray, sand and dust. Compare them on test, standard and accreditation.</p>
-          <div class="card-foot"><a class="ext" href="{ESS}">essdirectory.co.uk</a></div>
+          <div class="card-foot"><a class="more" href="{link:ess-directory}">More about ESS Directory</a><a class="ext" href="{ESS}">essdirectory.co.uk</a></div>
         </article>
         <article class="card">
           <span class="kind">Find a plastic injection moulder</span>
-          <h3><a href="{MD}">""" + MD_WM + """</a></h3>
+          <h3><a href="{link:moulding-directory}">""" + MD_WM + """</a></h3>
           <p>150+ UK plastic injection moulders and toolmakers in one place. Compare them on process, material, press size, certification and sector.</p>
-          <div class="card-foot"><a class="ext" href="{MD}">mouldingdirectory.co.uk</a></div>
+          <div class="card-foot"><a class="more" href="{link:moulding-directory}">More about Moulding Directory</a><a class="ext" href="{MD}">mouldingdirectory.co.uk</a></div>
         </article>
         <article class="card">
           <span class="kind">Sales and operations software</span>
@@ -207,7 +214,7 @@ PAGES = [
           <div class="card-foot"><a class="more" href="{drum_page}">More about Drumbeat</a></div>
         </article>
         <article class="card">
-          <span class="kind">Consultancy</span>
+          <span class="kind">Sales and operations consultancy</span>
           <h3><a href="{gemba_page}" aria-label="Grindstone">""" + GS_WM + """</a></h3>
           <p>Hands-on consultancy across sales, operations and practical AI: winning the right work, new product introduction, customer approvals, and quality or supplier problems that need fixing.</p>
           <div class="card-foot"><a class="more" href="{gemba_page}">More about our consultancy</a></div>
@@ -227,7 +234,7 @@ PAGES = [
     </div>""",
     },
     {
-        "id": "ems-directory", "path": "/ems-directory/", "nav": "EMS Directory",
+        "id": "ems-directory", "path": "/ems-directory/", "nav": None,
         "title": "EMS Directory: compare UK contract manufacturers | Grindstone",
         "description": "Compare 370+ UK contract electronics manufacturers on certification, process, test capability and "
                        "industry, then send one RFQ to your shortlist.",
@@ -260,7 +267,7 @@ PAGES = [
     </div>""",
     },
     *([{
-        "id": "cnc-directory", "path": "/cnc-directory/", "nav": "CNC Directory" if CNC_LIVE else None,
+        "id": "cnc-directory", "path": "/cnc-directory/", "nav": None,
         "title": "CNC Directory: compare UK CNC machining companies | Grindstone",
         "description": "Compare UK CNC machining companies on the machining they do, the materials they work with and their certification.",
         "jsonld": {"@context": "https://schema.org", "@type": "WebSite", "name": "CNC Directory", "url": CNC if CNC_LIVE else SITE + "/cnc-directory/",
@@ -287,7 +294,7 @@ PAGES = [
     </div>""",
     }] if SHOW_CNC_PAGE else []),
     *([{
-        "id": "emc-directory", "path": "/emc-directory/", "nav": "EMC Directory" if EMC_LIVE else None,
+        "id": "emc-directory", "path": "/emc-directory/", "nav": None,
         "title": "EMC Directory: compare UK EMC test labs | Grindstone",
         "description": "Compare UK EMC test labs and consultancies on the standards they test to, the tests they run and their accreditations.",
         "jsonld": {"@context": "https://schema.org", "@type": "WebSite", "name": "EMC Directory", "url": EMC if EMC_LIVE else SITE + "/emc-directory/",
@@ -893,11 +900,90 @@ if SHOW_READINESS: PAGES.append({
 })
 
 
+# ---------------------------------------------------------------- PCB, 3DP, ESS and Moulding pages, and the Directories index (Colin, 7 Dec 2026)
+def _dir_page(slug, name, tag, url, wm, domain, kind, h1, intro, points, cta, title, description):
+    return {"id": slug, "path": f"/{slug}/", "nav": None, "title": title, "description": description,
+            "jsonld": {"@context": "https://schema.org", "@type": "WebSite", "name": name, "url": url, "description": description, "publisher": ORG},
+            "body": f"""
+    <div class="wrap page">
+      <a class="back" href="{{link:directories}}">Directories</a>
+      <header class="big">
+        <span class="kind">{kind} &middot; {domain}</span>
+        <div class="brandmark" role="img" aria-label="{name}">{wm}</div>
+        <h1 class="intro">{h1}</h1>
+        <p class="body"><a href="{{{tag}}}">{name}</a> {intro}</p>
+      </header>
+      <h2 class="sub-h">Why use {name}</h2>
+      <ul class="points">""" + "".join(f"""
+        <li><strong>{a}</strong><span>{b}</span></li>""" for a, b in points) + f"""
+      </ul>
+      <div class="cta-row">
+        <a class="cta" href="{{{tag}}}">{cta}</a>
+      </div>
+    </div>"""}
+
+
+_SAME = ("From the team behind EMS Directory", 'Built the same way as <a href="{EMS}">EMS Directory</a>, our directory of UK contract electronics manufacturers.')
+_NEW_PAGES = [
+    _dir_page("pcb-directory", "PCB Directory", "PCB", PCB, PCB_WM, "pcbdirectory.co.uk", "Find a PCB manufacturer",
+              "Find the UK PCB manufacturer that fits the board.",
+              "lists UK bare-board PCB manufacturers, from fast-turn prototypes to production runs, so you can compare them like for like.",
+              [("UK board makers in one place", "Prototype specialists and production fabricators, without searching company by company."),
+               ("Compare like for like", "See each company's board types, volumes and certification."), _SAME],
+              "Find a manufacturer on PCB Directory", "PCB Directory: compare UK PCB manufacturers | Grindstone",
+              "Compare UK bare-board PCB manufacturers on board type, volume and certification, from prototypes to production."),
+    _dir_page("3dp-directory", "3DP Directory", "DDP", DDP, DDP_WM, "3dpdirectory.co.uk", "Find a 3D printing service",
+              "Find the UK 3D printing service that fits the part.",
+              "lists UK 3D printing and additive manufacturing companies, from rapid prototypes to production parts.",
+              [("UK additive companies in one place", "Bureaux and manufacturers, without searching company by company."),
+               ("Compare like for like", "See each company's processes, materials and certification."), _SAME],
+              "Find a service on 3DP Directory", "3DP Directory: compare UK 3D printing companies | Grindstone",
+              "Compare UK 3D printing and additive manufacturing companies on process, material and certification."),
+    _dir_page("ess-directory", "ESS Directory", "ESS", ESS, ESS_WM, "essdirectory.co.uk", "Find an environmental test lab",
+              "Find the UK environmental test lab that fits the product.",
+              "lists UK environmental test labs, from climatic and vibration testing to IP, salt spray, sand and dust.",
+              [("UK test labs in one place", "Environmental testing services, without searching lab by lab."),
+               ("Compare like for like", "See the tests each lab runs, the standards they work to and their accreditation."), _SAME],
+              "Find a lab on ESS Directory", "ESS Directory: compare UK environmental test labs | Grindstone",
+              "Compare UK environmental test labs on test, standard and accreditation."),
+    _dir_page("moulding-directory", "Moulding Directory", "MD", MD, MD_WM, "mouldingdirectory.co.uk", "Find a plastic injection moulder",
+              "Find the UK moulder that fits the part.",
+              "lists 150+ UK plastic injection moulders and toolmakers, so you can find the ones that suit your part.",
+              [("Moulders and toolmakers in one place", "Injection moulding and mould tooling, without searching company by company."),
+               ("Compare like for like", "Filter by moulding process, material, press size, certification and sector."), _SAME],
+              "Find a moulder on Moulding Directory", "Moulding Directory: compare UK injection moulders | Grindstone",
+              "Compare 150+ UK plastic injection moulders and toolmakers on process, material, press size, certification and sector."),
+]
+DIR_IDS = {"ems-directory", "cnc-directory", "emc-directory"} | {p["id"] for p in _NEW_PAGES}
+# the index reuses the home page's directory cards, so the two never drift apart (all cards except Drumbeat and consultancy)
+_HOME_CARDS = re.findall(r'<article class="card[^"]*">.*?</article>', next(p for p in PAGES if p["id"] == "home")["body"], re.S)[:-2]
+_at = next(i for i, p in enumerate(PAGES) if p["id"] == "ems-directory")
+PAGES[_at:_at] = [{
+    "id": "directories", "path": "/directories/", "nav": "Directories",
+    "jsonld": {"@context": "https://schema.org", "@type": "CollectionPage", "name": "UK manufacturing directories", "url": SITE + "/directories/", "publisher": ORG},
+    "title": "UK manufacturing directories | Grindstone",
+    "description": "Our UK manufacturing directories: electronics, CNC machining, EMC testing, PCB, 3D printing, environmental testing and plastic moulding.",
+    "body": """
+    <div class="wrap page">
+      <a class="back" href="{home}">Home</a>
+      <header class="big">
+        <span class="kind">Our directories</span>
+        <h1 class="intro">Find the UK supplier that fits the job.</h1>
+      </header>
+      <div class="cards cards-two">
+        """ + "\n        ".join(c.replace(" card-wide", "") for c in _HOME_CARDS) + """
+      </div>
+    </div>""",
+}]
+PAGES[next(i for i, p in enumerate(PAGES) if p["id"] == "drumbeat"):0] = _NEW_PAGES
+
 # Large faint brand watermark behind each sub page (the home page has its own wheel in the hero)
 MARKS = {
     "ems-directory": '<div class="wm-bg mark-ems" aria-hidden="true"><svg><use href="#ems-mark"/></svg></div>',
     "cnc-directory": '<div class="wm-bg mark-ems" aria-hidden="true"><svg><use href="#cnc-mark"/></svg></div>',
     "emc-directory": '<div class="wm-bg mark-ems" aria-hidden="true"><svg><use href="#emc-mark"/></svg></div>',
+    **{k: '<div class="wm-bg wheel" aria-hidden="true"></div>' for k in ("directories", "pcb-directory", "3dp-directory", "ess-directory")},
+    "moulding-directory": '<div class="wm-bg mark-ems mark-md" aria-hidden="true">' + _MD_MARK.replace(' class="cnc-logo"', "") + '</div>',
     "drumbeat": '<div class="wm-bg mark-drum" aria-hidden="true">' + DRUM_MARK + '</div>',
     "contract-manufacturing-uk": '<div class="wm-bg mark-cm" aria-hidden="true">' + _CM_ROBOT.replace(' class="cm-logo"',"").replace('id="m"','id="m2"').replace("url(#m)","url(#m2)") + '</div>',
     "consultancy": '<div class="wm-bg wheel" aria-hidden="true"></div>',
@@ -951,7 +1037,7 @@ document.addEventListener('click',function(e){if(e.target.closest('[data-cookie-
 def header(links, current):
     items = "\n".join(
         f'      <a href="{links[p["id"]]}" data-nav="{p["id"]}"'
-        + (' aria-current="page"' if p["id"] == current else "") + f'>{p["nav"]}</a>'
+        + (' aria-current="page"' if p["id"] == current or (p["id"] == "directories" and current in DIR_IDS) else "") + f'>{p["nav"]}</a>'
         for p in PAGES if p.get("nav"))
     return f"""
 <div class="top">

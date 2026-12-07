@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3DP Directory: compare UK 3D printing companies | Grindstone</title>
+<meta name="description" content="Compare UK 3D printing and additive manufacturing companies on process, material and certification.">
+<link rel="canonical" href="https://grindstone.ltd/3dp-directory/">
+<meta property="og:type" content="website">
+<link rel="alternate" type="application/rss+xml" title="Grindstone blog" href="https://grindstone.ltd/blog/feed.xml">
+<meta property="og:site_name" content="Grindstone Ltd">
+<meta property="og:title" content="3DP Directory: compare UK 3D printing companies | Grindstone">
+<meta property="og:description" content="Compare UK 3D printing and additive manufacturing companies on process, material and certification.">
+<meta property="og:url" content="https://grindstone.ltd/3dp-directory/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://grindstone.ltd/og/3dp-directory.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="3DP Directory: compare UK 3D printing companies | Grindstone">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="3DP Directory: compare UK 3D printing companies | Grindstone">
+<meta name="twitter:description" content="Compare UK 3D printing and additive manufacturing companies on process, material and certification.">
+<meta name="twitter:image" content="https://grindstone.ltd/og/3dp-directory.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=Michroma&family=Montserrat:wght@800&family=Instrument+Sans:wght@400;500;600&family=Inter:wght@700;800&family=Unbounded:wght@900&display=swap">
+<style>
+  /* Layout: one narrow column of stone; a ground-wheel disc behind the hero; three product cards; each card opens its own page. */
+  :root {
+    --bg: #eceeee;         /* cut sandstone, cool */
+    --surface: #f8f9f9;
+    --fg: #1b2125;         /* steel ink */
+    --muted: #59646b;
+    --line: #d2d7d9;
+    --spark: #d9661a;      /* the spark off the wheel */
+    --spark-ink: #ffffff;
+    --wheel-a: #c9ced0;
+    --wheel-b: #dde1e2;
+    --o-wheel: #3d464c;
+    /* product brands */
+    --ems-green: #419400;
+    --cnc-blue: #2f5379; --emc-red: #b42318;
+    --pcb-plum: #8a2c6b; --ddp-violet: #5b3fa0; --ess-amber: #9a5a00;
+    --ems-lime: #b6df1c;
+    --beat: #419400;
+    --plus: #d4a017;
+    --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --font-logo: "Michroma", "Helvetica Neue", Arial, sans-serif;
+    --font-body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+    --font-ems: "Inter", "Helvetica Neue", Arial, sans-serif;
+    --font-drum: "Unbounded", "Arial Black", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14181b; --surface: #1c2125; --fg: #e5e9ea; --muted: #9aa5ab; --line: #2e353a;
+      --spark: #f08a3a; --spark-ink: #14181b; --wheel-a: #232a2e; --wheel-b: #1b2024; --o-wheel: #b3bcc1;
+      --ems-green: #6cc11f; --cnc-blue: #8fa9cc; --emc-red: #ff8a7a; --pcb-plum: #f0c4de; --ddp-violet: #c9b8f0; --ess-amber: #f6dcaa; --beat: #6cc11f; --plus: #e8b833; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14181b; --surface: #1c2125; --fg: #e5e9ea; --muted: #9aa5ab; --line: #2e353a;
+    --spark: #f08a3a; --spark-ink: #14181b; --wheel-a: #232a2e; --wheel-b: #1b2024; --o-wheel: #b3bcc1;
+    --ems-green: #6cc11f; --cnc-blue: #8fa9cc; --emc-red: #ff8a7a; --pcb-plum: #f0c4de; --ddp-violet: #c9b8f0; --ess-amber: #f6dcaa; --beat: #6cc11f; --plus: #e8b833; color-scheme: dark;
+  }
+
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.6; }
+  .wrap { max-width: 68rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--spark); outline-offset: 3px; border-radius: 4px; }
+  h1, h2, h3 { text-wrap: balance; margin: 0; }
+  /* sub page logo sits where the old logo H1 was; same size the H1 gave it, so nothing moves */
+  .brandmark { font-size: 2em; font-weight: 700; line-height: inherit; }
+  .page h1.intro { text-wrap: wrap; }
+  p { margin: 0; }
+
+  /* header */
+  .top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .8rem; flex-wrap: wrap; }
+  .mark { font-family: var(--font-logo); font-weight: 400; font-size: 1.15rem; letter-spacing: .03em; text-transform: uppercase; text-decoration: none; line-height: 1; }
+  .mark span { color: var(--spark); }
+  nav { display: flex; gap: .25rem 1.1rem; flex-wrap: wrap; font-size: .95rem; }
+  nav a { text-decoration: none; color: var(--muted); padding-block: .2rem; border-bottom: 2px solid transparent; }
+  nav a:hover { color: var(--fg); }
+  nav a[aria-current="page"] { color: var(--fg); border-bottom-color: var(--spark); }
+
+  /* hero */
+  .home { position: relative; overflow: hidden; }
+  .hero { position: relative; }
+  .hero .wrap, .products { position: relative; z-index: 1; }
+  .hero .wrap { position: relative; padding-block: clamp(3rem, 9vw, 6.5rem) clamp(2.5rem, 6vw, 4rem); }
+  .wheel { position: absolute; z-index: 0; right: -18rem; top: -6rem; width: 62rem; max-width: none; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+    background:
+      radial-gradient(circle, var(--bg) 0 9%, transparent 9.5%),
+      radial-gradient(circle, transparent 0 9.5%, var(--line) 10% 11%, transparent 11.5%),
+      repeating-radial-gradient(circle, var(--wheel-a) 0 2px, var(--wheel-b) 2px 9px);
+    opacity: .5; }
+  @media (prefers-reduced-motion: no-preference) { .wheel { animation: turn 90s linear infinite; } @keyframes turn { to { transform: rotate(360deg); } } }
+  @media (max-width: 40rem) { .wheel { opacity: .5; width: 40rem; right: -18rem; top: -4rem; } }
+  .eyebrow { font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .hero h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1.03; letter-spacing: -.02em; max-width: 20ch; position: relative; }
+  .hero h1 em { font-style: normal; color: var(--spark); }
+  .strap { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.5rem, 3.6vw, 2.3rem); line-height: 1.1; margin-top: 1rem; max-width: 22ch; position: relative; }
+  .strap em { font-style: normal; color: var(--spark); }
+  .lead { color: var(--muted); max-width: 52ch; margin-top: 1.2rem; position: relative; }
+
+  /* cards */
+  .products { padding-block: 1rem clamp(3rem, 7vw, 5rem); }
+  .products h2 { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; font-size: .85rem; letter-spacing: .14em; color: var(--muted); margin-bottom: 1rem; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr)); gap: 1rem; }
+  .card { display: flex; flex-direction: column; gap: .9rem; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.5rem; text-decoration: none; transition: border-color .15s, transform .15s; }
+  .card:hover { border-color: var(--fg); }
+  @media (prefers-reduced-motion: no-preference) { .card:hover { transform: translateY(-2px); } }
+  .kind { font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .card p { color: var(--muted); flex: 1; }
+  .more { font-weight: 600; font-size: .95rem; }
+  .more::after { content: " \2192"; color: var(--spark); }
+
+  /* product wordmarks (typeset, each in its own brand) */
+  .wm-ems { font-family: var(--font-ems); font-weight: 800; font-size: 1.7rem; letter-spacing: -.02em; line-height: 1.1; }
+  .wm-ems { display: inline-flex; align-items: center; gap: .45em; }
+  .wm-ems b { color: var(--ems-green); font-weight: 800; }
+  .ems-logo { height: 1.55em; width: calc(1.55em * 500 / 574); color: var(--fg); flex: none; }
+  .wm-cnc { font-family: var(--font-ems); font-weight: 800; font-size: 1.7rem; letter-spacing: -.02em; line-height: 1.1; display: inline-flex; align-items: center; gap: .45em; }
+  .wm-cnc b { color: var(--cnc-blue); font-weight: 800; }
+  .wm-emc b { color: var(--emc-red); }
+  .wm-pcb b { color: var(--pcb-plum); }
+  .wm-3dp b { color: var(--ddp-violet); }
+  .wm-ess b { color: var(--ess-amber); }
+  .wm-md b { color: #0e7c86; }
+  .mark-md { aspect-ratio: 1; }
+  .cards.cards-two { margin-top: 2rem; }
+  @media (min-width: 60rem) { .cards.cards-two:has(> .card:nth-child(5)) { grid-template-columns: repeat(2, 1fr); }
+    .cards.cards-two:has(> .card:nth-child(5)) > .card { grid-column: auto; } }
+  @media (min-width: 60rem) and (max-width: 74rem) { .card .wm-md { font-size: 1.35rem; } }
+  .cnc-logo { height: 1.55em; width: calc(1.55em * 500 / 574); color: var(--fg); flex: none; }
+  img.cube-png { width: auto; }
+  /* four products: two by two rather than three and one */
+  @media (min-width: 40rem) { .cards:has(> .card:nth-child(4)) { grid-template-columns: repeat(2, 1fr); } }
+  /* Seven directories, Drumbeat and consultancy: three rows of three */
+  @media (min-width: 60rem) { .cards:has(> .card:nth-child(5)) { grid-template-columns: repeat(6, 1fr); }
+    .cards:has(> .card:nth-child(5)) > .card { grid-column: span 2; } }
+  @media (min-width: 40rem) and (max-width: 59.99rem) { .cards:has(> .card:nth-child(5)) > .card:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+  .wm-cm { font-family: "Montserrat", var(--font-ems); font-weight: 800; font-size: 1.5rem; letter-spacing: -.01em; line-height: 1.1; color: #0b2a5b; display: inline-flex; align-items: center; gap: .45em; white-space: nowrap; }
+  .wm-cm .cm-logo { width: 1.4em; height: 1.4em; flex: none; }
+  .card-cm, .card-cm h3, .card-cm p { min-width: 0; max-width: 100%; }
+  @media (max-width: 40rem) { .wm-cm { white-space: normal; font-size: 1.2rem; align-items: center; } .big .wm-cm { font-size: 1.3rem; } }
+  .big .wm-cm { font-size: clamp(1.4rem, 5.2vw, 2.6rem); }
+  @media (min-width: 60rem) { .cards:has(> .card:nth-child(5)) > .card.card-wide { grid-column: span 6; } }
+  /* Contract Manufacturing UK: navy, white and red (#d0021b), per Colin 9 Nov */
+  .cm-red { color: #d0021b; }
+  .card-cm { position: relative; overflow: hidden; }
+  .card-cm > * { position: relative; z-index: 1; }
+  .card-cm > .card-shadow { position: absolute; z-index: 0; right: 2rem; top: 50%; transform: translateY(-50%) rotate(8deg); width: 11rem; height: 11rem; opacity: .07; pointer-events: none; }
+  .card-shadow svg { display: block; width: 100%; height: 100%; }
+  .card-cm .kind { color: #d0021b; }
+  .card-cm .more { color: #0b2a5b; }
+  a.cta.cta-cm { background: #d0021b; border-color: #d0021b; color: #fff; }
+  a.cta.cta-cm:hover { background: #0b2a5b; border-color: #0b2a5b; }
+  .card-cm .more { --arrow: #d0021b; }
+  .card-cm .more::after, .card-cm .more svg { color: #d0021b; }
+  .mark-cm { top: 7.5rem; right: 3rem; width: 30rem; aspect-ratio: 1; opacity: .08; }
+  .mark-cm svg { display: block; width: 100%; height: 100%; }
+  @media (max-width: 40rem) { .mark-cm { width: 20rem; right: -3rem; top: 9.5rem; opacity: .09; } }
+  .wm-drum { font-family: var(--font-drum); font-weight: 900; font-size: 1.6rem; letter-spacing: -.02em; line-height: 1.1; }
+  .wm-drum .b { color: var(--beat); }
+  .wm-service { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; font-size: 1.85rem; letter-spacing: .02em; line-height: 1; }
+  .wm-service span { color: var(--spark); }
+  /* Drumbeat lockup on its page: sound-wave mark, wordmark, then the strapline behind a mustard bar (as on drumbeat-site) */
+  .drum-lockup { display: flex; flex-wrap: nowrap; align-items: center; gap: .25em; width: max-content; max-width: none; }
+  .drum-lockup .mk { width: clamp(2.6rem, 7.5vw, 3.9rem); height: auto; aspect-ratio: 1; flex: none; }
+  /* strapline beside the logo behind a mustard bar, as on the drumbeat site and LinkedIn banner; under it on phones */
+  .drum-lockup .dstrap { font: 600 clamp(1rem, 2.4vw, 1.25rem)/1.1 var(--font-ems); color: var(--fg); border-left: 3px solid var(--plus); padding: .2rem 0 .2rem .85rem; margin-left: .9rem; white-space: nowrap; }
+  @media (max-width: 52rem) { .drum-lockup { flex-wrap: wrap; width: auto; } .drum-lockup .dstrap { flex-basis: 100%; margin-left: 0; margin-top: .5rem; } }
+  .card h3 .drum-card { display: inline-flex; align-items: center; gap: .3em; }
+  .card h3 .drum-card .mk { width: 1.9rem; height: 1.9rem; flex: none; }
+  .big .wm-ems, .big .wm-cnc, .big .wm-drum { font-size: clamp(2.4rem, 7vw, 3.6rem); }
+  .big .wm-service { font-size: clamp(2.8rem, 9vw, 5rem); }
+
+  /* sub pages */
+  .page { padding-block: clamp(2.5rem, 7vw, 4.5rem) clamp(3rem, 7vw, 5rem); }
+  .back { font-size: .95rem; color: var(--muted); text-decoration: none; }
+  .back::before { content: "\2190 "; }
+  .back:hover { color: var(--fg); }
+  .page header { display: grid; gap: .7rem; margin-top: 1.4rem; max-width: 46rem; }
+  .page .intro { font-family: var(--font-display); font-weight: 700; letter-spacing: -.01em; font-size: clamp(1.5rem, 3.6vw, 2.2rem); line-height: 1.12; margin-top: .4rem; }
+  .page .body { color: var(--muted); max-width: 60ch; }
+  .points { list-style: none; margin: 2.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .points li { background: var(--surface); padding: 1.2rem 1.3rem; display: grid; gap: .3rem; min-width: 0; }
+  .points strong { font-weight: 600; }
+  .points span { color: var(--muted); font-size: .97rem; }
+  .cta { display: inline-flex; align-items: center; gap: .5rem; margin-top: 2rem; background: var(--fg); color: var(--bg); text-decoration: none; font-weight: 600; padding: .8rem 1.3rem; border-radius: 8px; }
+  .cta::after { content: "\2197"; }
+  .cta:hover { background: var(--spark); color: var(--spark-ink); }
+  .sub-h { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .14em; font-size: .85rem; color: var(--muted); margin-top: 2.8rem; }
+
+  /* Drumbeat plans */
+  /* plans as a 2 x 2 grid of small cards, wide enough for each tagline on one line */
+  .plans { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .plans li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem 1.3rem; display: grid; gap: .35rem; min-width: 0; }
+  @media (max-width: 44rem) { .plans { grid-template-columns: 1fr; } }
+  /* Drumbeat named inside a headline: brand style, sized to sit with the words around it */
+  .big h1 .wm-drum, .card h1 .wm-drum { font-size: .88em; white-space: nowrap; }
+  .plans span.wm-drum { font-size: 1.05rem; color: var(--fg); }  /* "drum" in dark ink, per the Drumbeat brand */
+  .plans .wm-drum .pl { color: var(--plus); }
+  .plans span { color: var(--muted); font-size: .97rem; }
+  .later { font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: .05rem .5rem; margin-left: .3rem; vertical-align: middle; }
+
+  /* How we work steps (DMAIC on Consultancy) */
+  .cycle { list-style: none; counter-reset: step; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; }
+  .cycle li { counter-increment: step; display: grid; gap: .25rem; align-content: start; min-width: 0; }
+  .cycle li::before { content: counter(step); font-family: var(--font-display); font-weight: 900; font-size: 2.4rem; line-height: 1; color: var(--spark); }
+  .cycle strong { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; }
+  .cycle span { color: var(--muted); font-size: .97rem; }
+  .cycle-intro { margin: .4rem 0 0; color: var(--muted); }
+  /* DMAIC track on Consultancy: lettered nodes on one orange line, a pulse rippling step to step (same idea as the Drumbeat stage track) */
+  .dmaic { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 1.2rem; position: relative; }
+  .dmaic::before { content: ""; position: absolute; left: 1.4rem; right: 1.4rem; top: 1.4rem; height: 3px; margin-top: -1.5px; border-radius: 3px; background: linear-gradient(90deg, var(--spark), var(--o-wheel)); }
+  .dmaic li { position: relative; display: grid; gap: .3rem; align-content: start; min-width: 0; }
+  .dmaic .node { position: relative; display: grid; place-items: center; width: 2.8rem; height: 2.8rem; margin-bottom: .7rem; border-radius: 50%; box-sizing: border-box; background: var(--bg); border: 3px solid var(--spark); font-family: var(--font-display); font-weight: 900; font-size: 1.15rem; color: var(--spark); }
+  .dmaic .node::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--spark); opacity: 0; animation: dmaic-beat 4s ease-out infinite; animation-delay: calc(var(--i) * .6s); }
+  @keyframes dmaic-beat { 0% { transform: scale(1); opacity: .9; } 20% { transform: scale(1.9); opacity: 0; } 100% { transform: scale(1.9); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .dmaic .node::after { animation: none; } }
+  .dmaic strong { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; }
+  /* spread edge to edge: five equal steps, first text block on the left margin, last on the right, everything centred under its circle */
+  @media (min-width: 721px) {
+    .dmaic { display: flex; justify-content: space-between; gap: 1rem; --stepw: min(12rem, calc((100% - 4rem) / 5)); }
+    .dmaic li { flex: 0 0 var(--stepw); justify-items: center; text-align: center; }
+    .dmaic::before { left: calc(var(--stepw) / 2); right: calc(var(--stepw) / 2); }
+  }
+  .dmaic .txt { color: var(--muted); font-size: .95rem; line-height: 1.45; }
+  @media (max-width: 720px) {
+    .dmaic { grid-template-columns: 1fr; gap: 0; }
+    .dmaic::before { left: 1.4rem; right: auto; top: 1.4rem; bottom: 1.4rem; width: 3px; height: auto; margin: 0 0 0 -1.5px; background: linear-gradient(180deg, var(--spark), var(--o-wheel)); }
+    .dmaic li { grid-template-columns: 2.8rem 1fr; column-gap: 1rem; row-gap: .15rem; padding-bottom: 1.3rem; }
+    .dmaic .node { grid-row: span 2; margin: 0; }
+    .dmaic strong { align-self: end; padding-top: .2rem; }
+    .dmaic li:last-child { padding-bottom: 0; }
+    .dmaic li:last-child::after { content: ""; position: absolute; left: 1.4rem; top: 2.8rem; bottom: 0; width: 5px; margin-left: -2.5px; background: var(--bg); }
+  }
+  .contact { margin-top: 2.4rem; padding: 1.3rem 1.4rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: baseline; }
+  .contact strong { font-weight: 600; }
+  .contact .addr { font-weight: 600; color: var(--spark); }
+
+  /* Eyes on the Ground page */
+  .gemba { margin-top: 2.2rem; max-width: 46rem; border-left: 3px solid var(--spark); padding: .2rem 0 .2rem 1.2rem; display: grid; gap: .3rem; }
+  .gemba i { text-transform: none; letter-spacing: 0; }
+  .gemba p { font-size: 1.12rem; }
+  .stages { margin-top: 1rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .stage-wide { grid-column: 1 / -1; }
+  .stage-wide ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
+  @media (max-width: 52rem) { .stages { grid-template-columns: 1fr; } .stage-wide ul { grid-template-columns: 1fr; } }
+  .stage { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.2rem 1.3rem; display: grid; gap: .6rem; align-content: start; min-width: 0; }
+  .stage ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .35rem; }
+  .stage li { padding-left: 1rem; position: relative; }
+  .stage li::before { content: ""; position: absolute; left: 0; top: .7em; width: .45rem; height: 2px; background: var(--spark); }
+  .experience { margin-top: 2.8rem; display: grid; grid-template-columns: auto 1fr; gap: 1rem 2rem; align-items: center; padding-block: 1.6rem; border-block: 1px solid var(--line); }
+  .experience p:last-child { color: var(--muted); max-width: 58ch; min-width: 0; }
+  .big-figure { font-family: var(--font-display); font-weight: 900; letter-spacing: -.03em; font-size: clamp(3.4rem, 9vw, 5rem); line-height: .9; color: var(--fg); }
+  .big-figure span { display: block; font-size: .32em; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--spark); }
+  @media (max-width: 34rem) { .experience { grid-template-columns: 1fr; } }
+  .note { margin-top: 1.6rem; }
+
+  /* footer: UK trading disclosures */
+  footer { border-top: 1px solid var(--line); }
+  footer .wrap { padding-block: 1.6rem 2.2rem; display: grid; gap: .6rem; font-size: .85rem; color: var(--muted); }
+
+  /* cards with an internal page link and an outbound link */
+  .card { text-decoration: none; }
+  .card h3 { margin: 0; font-weight: inherit; }
+  .card h3 a { text-decoration: none; }
+  .card h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .card-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .4rem 1rem; }
+  .card-foot .more { text-decoration: none; }
+  .ext { font-size: .9rem; color: var(--muted); text-decoration: none; }
+  .ext::after { content: " \2197"; }
+  .ext:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+  /* links inside running text */
+  .lead a, .body a, .points a, .card p a, .crosslink a, footer a { color: var(--fg); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--fg) 45%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .lead a:hover, .body a:hover, .points a:hover, .card p a:hover, .crosslink a:hover, footer a:hover { text-decoration-color: var(--fg); }
+  /* trade mark and status */
+  .tm { font-family: var(--font-body); font-weight: 600; font-size: .38em; vertical-align: super; margin-left: .08em; letter-spacing: 0; color: var(--muted); }
+  .soon { display: inline-block; font-family: var(--font-body); font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--spark-ink); background: var(--spark); border-radius: 99px; padding: .15rem .6rem; vertical-align: middle; }
+  .cta.muted { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+  .cta.muted:hover { border-color: var(--spark); background: transparent; color: var(--fg); }
+  .wm-service { color: var(--fg); }
+  .glossary { margin-top: .2rem; color: var(--muted); font-size: .92rem; }
+  .stage li span { display: block; color: var(--muted); font-size: .9rem; }
+  .crosslink { margin-top: 2rem; color: var(--muted); }
+  footer nav { display: flex; gap: .3rem 1rem; flex-wrap: wrap; }
+
+  .lead-big { font-size: clamp(1.1rem, 2.2vw, 1.3rem); color: var(--muted); }
+  .lead-big strong { color: var(--fg); font-weight: 600; }
+
+
+  /* the O in "stone" drawn as the grindstone wheel */
+  .o-wheel { display: inline-block; position: relative; width: .782em; height: .782em; margin: 0 .092em 0 -.01em; vertical-align: -.016em; color: var(--o-wheel); }  /* real-O gaps, left pulled in because the wheel curves away under the T crossbar */
+  .o-wheel svg { display: block; width: 100%; height: 100%; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+  /* the wheel O is dark grey in every Grindstone logo (must out-rank the orange "stone" rules) */
+  .mark span.o-wheel { color: var(--o-wheel); }
+  /* company wordmark in place of a product mark: home card and Consultancy page */
+  .card h3 .gs-wm { font-size: 1.3rem; color: var(--fg); }
+  .big .brandmark .gs-wm { font-size: clamp(1.7rem, 5.4vw, 3rem); color: var(--fg); }
+  /* the Grindstone wordmark set inside a headline: logo font, orange "stone", grey wheel O, sized a touch under the headline */
+  .wm-inline { font-family: var(--font-logo); font-weight: 400; text-transform: uppercase; letter-spacing: .03em; font-size: .86em; white-space: nowrap; }
+  .wm-inline > span { color: var(--spark); }
+  .wm-inline span.o-wheel { color: var(--o-wheel); }
+  /* cards share one grid, so label, logo, text and the "More about" line sit level across all three */
+  @supports (grid-template-rows: subgrid) {
+    .card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: .9rem; align-content: start; }
+    .card h3 { align-self: center; }
+    .card-foot { align-self: start; }
+  }
+
+  /* LinkedIn */
+  .li { display: inline-flex; align-items: center; gap: .4em; }
+  .li-icon { width: 1.05em; height: 1.05em; fill: currentColor; flex: none; }
+  .li:hover .li-icon { fill: #0a66c2; }
+  nav .li-head { border-bottom: 0; color: var(--muted); }
+  nav .li-head .li-icon { width: 1.2em; height: 1.2em; }
+
+  .foot-mail { color: var(--fg); padding-block: .2rem; border-bottom: 2px solid transparent; }
+
+  .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; margin-top: 2rem; }
+  .cta-row .cta { margin-top: 0; }
+  .li-page { margin-top: 1.4rem; font-weight: 600; color: var(--fg); text-decoration: none; }
+  .cta-row .li-page { margin-top: 0; }
+  .li-page:hover span { text-decoration: underline; text-underline-offset: 3px; }
+
+  .cta-row.cta-first { margin-top: .6rem; }
+  .demo-note { color: var(--muted); }
+
+  /* Drumbeat stage track (ported from the drumbeat site): dark band, nodes on one line, a beat rippling stage to stage */
+  .beatband { --db-lime: #b3c93a; --db-green: #419400; --db-mustard: #d4a017; color: var(--fg); }
+  .beatband .wrap { padding-block: 2.6rem 0; }
+  .bb-eyebrow { font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .bb-h { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.5rem, 3.4vw, 2.1rem); line-height: 1.1; color: var(--fg); margin-top: .4rem; }
+  .track { display: grid; grid-template-columns: 3fr 5fr; gap: 1.4rem; margin-top: 1.8rem; }
+  .seglab { display: block; font-family: var(--font-drum); font-weight: 900; font-size: .8rem; letter-spacing: .02em; color: var(--db-mustard); margin-bottom: 1rem; }
+  .seg ol { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; position: relative; }
+  .seg ol::before { content: ""; position: absolute; left: 0; right: 0; top: .5rem; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--db-lime), var(--db-green)); }
+  .seg.ops ol::before { background: linear-gradient(90deg, var(--db-green), var(--db-mustard)); }
+  .seg li { position: relative; padding: 1.9rem .5rem 0 0; font-weight: 600; font-size: .95rem; color: var(--fg); line-height: 1.3; }
+  .seg li::before, .seg li::after { content: ""; position: absolute; left: 0; top: 0; width: 1.1rem; height: 1.1rem; border-radius: 50%; box-sizing: border-box; }
+  .seg li::before { background: var(--bg); border: 3px solid var(--db-lime); }
+  .seg.ops li::before { border-color: var(--db-mustard); }
+  .seg li::after { border: 2px solid var(--db-lime); opacity: 0; animation: beat 4.8s ease-out infinite; animation-delay: calc(var(--i) * .6s); }
+  .seg.ops li::after { border-color: var(--db-mustard); }
+  @keyframes beat { 0% { transform: scale(1); opacity: .95; } 18% { transform: scale(2.8); opacity: 0; } 100% { transform: scale(2.8); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .seg li::after { animation: none; } }
+  @media (max-width: 720px) {
+    .track { grid-template-columns: 1fr; gap: 1.2rem; }
+    .seg ol { grid-auto-flow: row; }
+    .seg ol::before { left: .47rem; right: auto; top: 0; bottom: 0; width: 3px; height: auto; background: linear-gradient(180deg, var(--db-lime), var(--db-green)); }
+    .seg.ops ol::before { background: linear-gradient(180deg, var(--db-green), var(--db-mustard)); }
+    .seg li { padding: 0 0 1.1rem 2rem; }
+  }
+  .page-top { padding-bottom: 0; }
+  .page-cont { padding-top: 0; }
+  .page-cont > .points:first-child { margin-top: 2.6rem; }
+  /* services: open columns under an orange rule, so they don't look like the "Who we work with" boxes */
+  .stages { gap: 2rem 2.2rem; margin-top: 1.4rem; }
+  .stage { background: none; border: 0; border-radius: 0; border-top: 3px solid var(--spark); padding: 1rem 0 0; gap: .8rem; }
+  .stage > .kind { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; letter-spacing: 0; text-transform: none; color: var(--fg); }
+  .stage li { font-weight: 600; }
+  .stage li span { font-weight: 400; }
+  /* refinement: thin rule with a short orange accent, no dashes, more air between services */
+  .stage { position: relative; border-top: 1px solid var(--line); padding-top: 1.1rem; gap: 1rem; }
+  .stage::before { content: ""; position: absolute; left: 0; top: -2px; width: 2.6rem; height: 3px; background: var(--spark); border-radius: 2px; }
+  .stage > .kind { font-size: 1.15rem; }
+  .stage ul { gap: .85rem; }
+  .stage li { padding-left: 0; line-height: 1.35; }
+  .stage li::before { display: none; }
+  .stage li span { margin-top: .15rem; }
+  /* every service group the same shape: one row each, name on the left, services in two columns on the right */
+  .stages { grid-template-columns: 1fr; gap: 0; margin-top: 1.2rem; }
+  .stage, .stage-wide { grid-column: auto; display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1rem 2rem; align-items: start; padding-block: 1.4rem; }
+  .stage > .kind { padding-top: .05rem; }
+  .stage ul, .stage-wide ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; row-gap: .9rem; }
+  .stage:last-child { border-bottom: 1px solid var(--line); }
+  @media (max-width: 52rem) {
+    .stage, .stage-wide { grid-template-columns: 1fr; gap: .8rem; }
+    .stage ul, .stage-wide ul { grid-template-columns: 1fr; }
+  }
+  /* the 30 years: its own tinted panel so it reads as the proof point */
+  .experience { border: 0; border-left: 4px solid var(--spark); border-radius: 0 12px 12px 0; background: color-mix(in srgb, var(--spark) 9%, var(--surface)); padding: 1.8rem 2rem; gap: 1rem 2.4rem; margin-top: 3rem; }
+  .experience .big-figure { font-size: clamp(4rem, 11vw, 6.2rem); }
+  .experience p:last-child { color: var(--fg); font-size: 1.12rem; line-height: 1.55; max-width: 52ch; }
+  .experience p:last-child { max-width: none; }
+  /* named bio inside the 30 years panel */
+  .experience { align-items: start; }
+  .bio { display: grid; gap: .7rem; min-width: 0; }
+  .bio-name { font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; line-height: 1.2; }
+  .bio p { color: var(--fg); font-size: 1.05rem; line-height: 1.6; max-width: 70ch; }
+  .bio .li-page { margin-top: .2rem; }
+
+  /* sub page watermarks: faint, large, off-centre to the right, behind the content */
+  .pagewrap { position: relative; overflow: hidden; }
+  .pagewrap > :not(.wm-bg) { position: relative; z-index: 1; }
+  .wm-bg { position: absolute; z-index: 0; pointer-events: none; }
+  /* watermarks (and the home wheel) stay put while the page scrolls; z-index -1 keeps them behind the footer text too */
+  .wm-bg, .home > .wheel, .hero > .wheel { position: fixed; z-index: -1; }
+  .mark-ems { top: 7.5rem; right: 3rem; width: 34rem; aspect-ratio: 500 / 574; opacity: .07; color: var(--fg); }
+  .mark-ems svg { display: block; width: 100%; height: 100%; }
+  .mark-drum { top: 7.5rem; right: 3rem; width: 34rem; aspect-ratio: 1; opacity: .07; }
+  .mark-drum svg { display: block; width: 100%; height: 100%; }
+  @media (max-width: 40rem) {
+    .mark-ems { width: 22rem; right: -4rem; top: 9.5rem; opacity: .09; }
+    .mark-drum { width: 22rem; right: -4rem; top: 9.5rem; opacity: .09; }
+  }
+
+  .nowrap { white-space: nowrap; }
+
+  /* blog: list of posts as open rows under hairlines; post body as readable prose */
+  .post-list { list-style: none; margin: 2.2rem 0 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
+  .post-list a { display: grid; gap: .3rem; padding: 1.3rem 0; border-bottom: 1px solid var(--line); color: var(--fg); text-decoration: none; }
+  .post-list strong { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; line-height: 1.25; text-wrap: balance; }
+  .post-list a:hover strong { color: var(--spark); }
+  .post-list span:last-child { color: var(--muted); max-width: 70ch; }
+  .post-meta { font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .post .intro { max-width: 30ch; }
+  .prose { margin-top: 1.6rem; display: grid; gap: 1rem; max-width: 68ch; font-size: 1.07rem; line-height: 1.7; }
+  .prose p, .prose ul, .prose ol { margin: 0; }
+  .prose ul, .prose ol { padding-left: 1.3rem; display: grid; gap: .45rem; }
+  .prose h2 { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; margin-top: .8rem; }
+  .prose a { color: var(--fg); text-decoration-color: var(--spark); text-underline-offset: 3px; }
+  .post-source { margin-top: 2rem; }
+  .prose a.wm-link { text-decoration: none; }
+  .prose a.wm-link:hover .wm-drum { text-decoration: underline; text-decoration-color: var(--plus); text-underline-offset: 3px; }
+  .prose .wm-drum, .post-list .wm-drum { font-size: .92em; line-height: 1; white-space: nowrap; }
+
+  /* free templates on Consultancy: four open cards under an orange rule, download link at the foot of each */
+  .templates { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.6rem 1.4rem; }
+  .templates li { display: grid; grid-template-rows: auto 1fr auto; gap: .4rem; border-top: 3px solid var(--spark); padding-top: .9rem; min-width: 0; }
+  .templates strong { font-family: var(--font-display); font-weight: 800; font-size: 1.08rem; line-height: 1.25; }
+  .templates span { color: var(--muted); font-size: .95rem; }
+  .templates .dl { justify-self: start; display: inline-grid; margin-top: .5rem; padding: .55rem .9rem; border-radius: 8px; background: var(--fg); color: var(--bg); text-decoration: none; font-weight: 600; font-size: .92rem; line-height: 1.2; }
+  .templates .dl small { font-weight: 500; font-size: .75rem; opacity: .75; }
+  .templates .dl:hover { background: var(--spark); color: var(--spark-ink); }
+  @media (min-width: 60rem) { .templates { grid-template-columns: repeat(5, 1fr); gap: 1.6rem 1.1rem; } }
+  .post-img { margin: .6rem 0; } .post-img img { display: block; width: 100%; max-width: 30rem; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+
+  /* AI readiness checklist */
+  .rc [hidden] { display: none !important; }
+  .rc form { margin-top: 1.6rem; display: grid; gap: .7rem; max-width: 52rem; }
+  .rc-group { font-family: var(--font-display); font-weight: 800; font-size: 1rem; letter-spacing: .1em; text-transform: uppercase; color: var(--spark); margin-top: 1.2rem; }
+  .rc-q { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: .9rem 1.1rem; margin: 0; display: grid; gap: .6rem; }
+  .rc-q legend { padding: 0; float: left; width: 100%; font-weight: 600; }
+  .rc-q legend b { color: var(--spark); font-family: var(--font-display); margin-right: .4rem; }
+  .rc-opts { display: flex; flex-wrap: wrap; gap: .5rem; clear: both; }
+  .rc-opts label { cursor: pointer; }
+  .rc-opts input { position: absolute; opacity: 0; pointer-events: none; }
+  .rc-opts span { display: inline-block; padding: .4rem .9rem; border: 1.5px solid var(--line); border-radius: 999px; font-weight: 600; font-size: .92rem; }
+  .rc-opts input:checked + span { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .rc-opts input:focus-visible + span { outline: 2px solid var(--spark); outline-offset: 2px; }
+  .rc-contact { margin-top: 1.4rem; border-top: 3px solid var(--spark); padding-top: 1rem; display: grid; gap: .8rem; }
+  .rc-contact h3 { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; }
+  .rc-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .8rem 1rem; }
+  .rc-fields label { display: grid; gap: .3rem; font-weight: 600; font-size: .9rem; }
+  .rc-fields input { font: inherit; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); }
+  .req { font-weight: 500; color: var(--spark); font-size: .8rem; }
+  .rc-hp { position: absolute; left: -9999px; }
+  .rc-optin { display: flex; gap: .6rem; align-items: flex-start; font-size: .95rem; }
+  .rc-small { font-size: .85rem; color: var(--muted); }
+  .rc-error { color: #c8372d; font-weight: 600; }
+  .rc .cta { justify-self: start; margin-top: .2rem; border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+  .rc-result { margin-top: 1.6rem; max-width: 52rem; display: grid; gap: .8rem; border-top: 3px solid var(--spark); padding-top: 1rem; }
+  .rc-score { font-family: var(--font-display); font-weight: 900; font-size: 1.6rem; } .rc-score b { font-size: 3.6rem; color: var(--spark); }
+  .rc-result h2 { font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; }
+  .rc-bars { display: grid; gap: .5rem; }
+  .rc-bars div { display: grid; grid-template-columns: 7rem 1fr 3.2rem; gap: .8rem; align-items: center; font-weight: 600; }
+  .rc-bars i { display: block; height: .7rem; border-radius: 99px; background: var(--line); overflow: hidden; }
+  .rc-bars em { display: block; height: 100%; background: var(--spark); }
+  @media (min-width: 60rem) { .templates:has(> li:nth-child(6)) { grid-template-columns: repeat(3, 1fr); } }
+  .rc-fields input.rc-bad { border: 2px solid #c8372d; }
+  .rc-more { display: grid; gap: .9rem; padding-top: .3rem; border-top: 1px dashed var(--line); }
+  .rc-pick p, .rc-text { font-size: .9rem; color: var(--muted); font-weight: 500; margin: 0 0 .4rem; }
+  .rc-text { display: grid; gap: .35rem; }
+  .rc-text textarea { font: inherit; color: var(--fg); padding: .55rem .7rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); resize: vertical; }
+  .rc-chips { gap: .4rem; }
+  .rc-chips span { padding: .3rem .75rem; font-size: .85rem; font-weight: 500; }
+  .rc-about { gap: 1.1rem; }
+  .rc-opt { text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--muted); font-size: .85rem; }
+  .rc-plan { background: var(--surface); border-left: 4px solid var(--spark); padding: 1rem 1.2rem; border-radius: 0 10px 10px 0; }
+  .rc-plan h3 { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; margin: 0 0 .2rem; }
+  .rc-plan ol { margin: .8rem 0 0; padding-left: 1.4rem; display: grid; gap: .7rem; }
+  .rc-plan li { padding-left: .3rem; font-weight: 500; }
+  .rc-plan li::marker { font-family: var(--font-display); font-weight: 800; color: var(--spark); }
+  .rc-plan small { display: block; color: var(--muted); font-size: .8rem; margin-top: .1rem; }
+  .rc-tag { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: .1rem .45rem; border-radius: 4px; margin-right: .5rem; vertical-align: .1em; background: var(--line); color: var(--fg); }
+  .rc-tag-0 { background: #c8372d; color: #fff; }
+  .rc-tag-go { background: var(--spark); color: var(--spark-ink); }
+  /* Home page checklist band */
+  .tool-band { position: relative; z-index: 1; padding-bottom: clamp(3rem, 7vw, 5rem); }
+  .tool-band-in { background: #1b2125; color: #eceeee; border-radius: 14px; padding: clamp(1.4rem, 4vw, 2.4rem); display: grid; gap: 1.2rem; align-items: center; border-left: 6px solid var(--spark); }
+  @media (min-width: 52rem) { .tool-band-in { grid-template-columns: 1fr auto; gap: 2.5rem; } }
+  .tool-band .kind { color: #f08a3a; }
+  .tool-band h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.5rem, 3.2vw, 2.1rem); line-height: 1.15; margin: .4rem 0 .6rem; color: #fff; }
+  .tool-band p { color: #c9d0d3; max-width: 46rem; margin: 0; }
+  .tool-band .cta { margin-top: 0; background: var(--spark); color: #fff; white-space: nowrap; justify-self: start; }
+  .tool-band .cta:hover { background: #fff; color: #1b2125; }
+
+  /* cookie bar (Google Analytics consent) and its footer link */
+  .cookie-bar { position: fixed; z-index: 50; left: 1rem; right: 1rem; bottom: 1rem; max-width: 46rem; margin-inline: auto; display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem;
+    padding: .9rem 1.1rem; border-radius: 10px; background: var(--fg); color: var(--bg); box-shadow: 0 8px 28px rgb(0 0 0 / .25); font-size: .92rem; line-height: 1.45; }
+  .cookie-bar[hidden] { display: none; }
+  .cookie-bar p { margin: 0; flex: 1 1 18rem; }
+  .cookie-bar a { color: inherit; text-decoration-color: var(--spark); text-underline-offset: 3px; }
+  .cookie-btns { display: flex; gap: .5rem; }
+  .cookie-bar button { font: inherit; font-weight: 600; padding: .5rem 1rem; border-radius: 8px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+  .cookie-bar button.yes { background: var(--spark); border-color: var(--spark); color: var(--spark-ink); }
+  .cookie-link { font: inherit; color: var(--fg); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--fg) 45%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "3DP Directory", "url": "https://www.3dpdirectory.co.uk/", "description": "Compare UK 3D printing and additive manufacturing companies on process, material and certification.", "publisher": {"@type": "Organization", "name": "Grindstone Ltd", "url": "https://grindstone.ltd/", "sameAs": ["https://www.linkedin.com/company/grindstoneltd/"], "founder": {"@type": "Person", "name": "Colin Astbury", "sameAs": ["https://www.linkedin.com/in/colinastbury/"]}}}</script>
+
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="uoiEgduM5ZsvMzW1SkoHgg" async></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}var gsc=null;try{gsc=localStorage.getItem('gs-cookies');}catch(e){}gtag('consent','default',{analytics_storage:gsc==='yes'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','G-DBR57MWQK9');</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DBR57MWQK9"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="ems-grad" gradientUnits="userSpaceOnUse" x1="948.37" y1="184.61" x2="962.93" y2="629.55"><stop offset="0" stop-color="#a3d900"/><stop offset="1" stop-color="#2f6b00"/></linearGradient>
+    <symbol id="ems-mark" viewBox="710.04 252.92 499.92 574.16">
+      <g fill="currentColor" transform="translate(0 -5)"><polygon points="1105.56 385.64 1105.5 385.61 1056.95 413.64 1032.7 427.64 960 469.61 935.97 455.74 1081.47 371.73 1032.75 343.6 911.44 413.64 887.25 427.61 863.22 413.74 1008.72 329.73 960.06 301.63 960 301.6 765.77 413.74 790.19 427.83 887.19 483.84 911.39 497.81 911.39 497.81 959.94 525.84 960 525.87 1154.23 413.74 1105.56 385.64"/><polygon points="749.46 666.26 798.19 694.4 798.19 526.38 822.21 540.25 822.21 708.27 870.94 736.4 870.94 568.38 894.97 582.26 894.97 750.27 943.69 778.4 943.69 554.12 749.46 441.99 749.46 666.26"/><polygon points="1170.54 498.25 1170.54 441.99 1146.12 456.09 1097.62 484.09 1049.12 512.09 1000.62 540.09 976.37 554.09 976.31 554.12 976.31 694.39 1000.73 680.3 1024.98 666.3 1097.73 624.29 1121.81 610.39 1121.81 638.13 1097.62 652.1 1049.12 680.1 1000.62 708.1 976.37 722.11 976.31 722.14 976.31 778.4 1000.73 764.3 1049.23 736.3 1097.73 708.3 1146.23 680.3 1170.48 666.3 1170.54 666.26 1170.54 525.99 1025.03 610 1025.03 582.26 1170.54 498.25"/></g>
+      <path fill="url(#ems-grad)" d="m960,827.08c-1.73,0-3.45-.45-5-1.34l-239.96-138.54c-3.09-1.79-5-5.09-5-8.66v-277.08c0-3.57,1.91-6.87,5-8.66l239.96-138.54c3.09-1.79,6.91-1.79,10,0l239.96,138.54c3.09,1.79,5,5.09,5,8.66v277.08c0,3.57-1.91,6.87-5,8.66l-239.96,138.54c-1.55.89-3.27,1.34-5,1.34Zm-229.96-154.31l229.96,132.77,229.96-132.77v-265.54l-229.96-132.77-229.96,132.77v265.54Zm469.92,5.77h0,0Z"/>
+    </symbol>
+  </defs>
+</svg><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="cnc-grad" gradientUnits="userSpaceOnUse" x1="948.37" y1="184.61" x2="962.93" y2="629.55"><stop offset="0" stop-color="#5f84ad"/><stop offset="1" stop-color="#1f3954"/></linearGradient>
+    <symbol id="cnc-mark" viewBox="710.04 252.92 499.92 574.16">
+      <!-- CNC cube from Other directories/CNC/brand/cnc_cube_only_black.svg, inside the same hexagon outline as the EMS mark, in CNC blue. Scaled 0.03% so its outer edges sit exactly on the EMS cube's -->
+      <g fill="currentColor" transform="translate(0 -5) translate(960 540) scale(0.999668 0.999832) translate(-960 -540)"><polygon points="1146.3 540.25 1170.55 526.25 1170.61 526.22 1170.61 441.95 976.38 554.09 976.38 778.36 1025.05 750.27 1025.1 750.23 1122.05 694.26 1122.1 694.23 1146.3 680.26 1170.55 666.26 1170.61 666.23 1170.61 581.97 1146.19 596.06 1121.94 610.06 1121.88 610.1 1121.88 638.1 1049.18 680.07 1025.1 693.97 1025.1 582.22 1049.3 568.25 1121.88 526.35 1121.88 554.35 1146.3 540.25"/><polygon points="1081.37 371.6 1081.35 371.59 1081.29 371.59 1032.59 399.7 1056.84 413.7 1008.51 441.61 984.26 455.61 960.07 469.58 863.29 413.7 887.37 399.8 911.62 385.8 960.07 357.83 984.32 371.83 1033.04 343.7 960.07 301.56 765.84 413.7 960.07 525.84 1154.29 413.7 1081.37 371.6"/><polygon points="894.94 693.11 879.04 628.85 870.98 596.29 870.98 596.21 846.7 498.11 846.69 498.06 749.39 441.89 749.39 666.21 798.21 694.39 798.21 527.21 822.17 624.04 822.17 624.11 846.44 722.22 846.45 722.26 943.75 778.44 943.75 554.12 894.94 525.94 894.94 693.11"/></g>
+      <path fill="url(#cnc-grad)" d="m960,827.08c-1.73,0-3.45-.45-5-1.34l-239.96-138.54c-3.09-1.79-5-5.09-5-8.66v-277.08c0-3.57,1.91-6.87,5-8.66l239.96-138.54c3.09-1.79,6.91-1.79,10,0l239.96,138.54c3.09,1.79,5,5.09,5,8.66v277.08c0,3.57-1.91,6.87-5,8.66l-239.96,138.54c-1.55.89-3.27,1.34-5,1.34Zm-229.96-154.31l229.96,132.77,229.96-132.77v-265.54l-229.96-132.77-229.96,132.77v265.54Zm469.92,5.77h0,0Z"/>
+    </symbol>
+  </defs>
+</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="emc-grad" gradientUnits="userSpaceOnUse" x1="948.37" y1="184.61" x2="962.93" y2="629.55"><stop offset="0" stop-color="#e8604f"/><stop offset="1" stop-color="#7a160e"/></linearGradient>
+    <symbol id="emc-mark" viewBox="710.04 252.92 499.92 574.16">
+      <!-- EMC cube from EMS Directory/marketing/graphics/emc_cnc_logos/emc/emc_cube_only_black.svg (already drawn on the EMS cube's grid), inside the same hexagon outline as the EMS mark, in EMC signal red -->
+      <g fill="currentColor" transform="translate(0 -5)"><polygon points="749.46 666.26 773.77 680.3 798.02 694.3 798.18 694.39 798.18 526.38 822.21 540.25 822.21 708.27 870.94 736.4 870.94 568.39 894.96 582.26 894.96 750.27 943.69 778.4 943.69 554.13 749.46 441.99 749.46 666.26"/><polygon points="1170.48 526.28 1170.54 526.25 1170.54 441.99 976.37 554.09 976.31 554.13 976.31 778.4 1000.73 764.3 1000.78 764.27 1024.98 750.3 1073.48 722.3 1097.73 708.3 1097.79 708.26 1170.48 666.3 1170.54 666.26 1170.54 582 1121.87 610.1 1121.81 610.13 1121.81 638.13 1097.62 652.1 1025.03 694.01 1025.03 582.26 1097.73 540.29 1121.81 526.38 1121.81 554.38 1170.48 526.28"/><polygon points="1105.5 385.6 960 469.61 935.97 455.74 1081.47 371.73 1032.75 343.6 887.25 427.61 863.22 413.74 1008.72 329.73 960.06 301.63 960 301.6 765.77 413.74 887.19 483.84 959.94 525.84 960 525.87 1154.23 413.74 1105.5 385.6"/></g>
+      <path fill="url(#emc-grad)" d="m960,827.08c-1.73,0-3.45-.45-5-1.34l-239.96-138.54c-3.09-1.79-5-5.09-5-8.66v-277.08c0-3.57,1.91-6.87,5-8.66l239.96-138.54c3.09-1.79,6.91-1.79,10,0l239.96,138.54c3.09,1.79,5,5.09,5,8.66v277.08c0,3.57-1.91,6.87-5,8.66l-239.96,138.54c-1.55.89-3.27,1.34-5,1.34Zm-229.96-154.31l229.96,132.77,229.96-132.77v-265.54l-229.96-132.77-229.96,132.77v265.54Zm469.92,5.77h0,0Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+
+<div class="top">
+  <div class="wrap">
+    <a class="mark" href="/">Grind<span>st<span class="o-wheel"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="44.5" fill="none" stroke="currentColor" stroke-width="11"/><circle cx="50" cy="50" r="28" fill="none" stroke="currentColor" stroke-width="8"/><circle cx="50" cy="50" r="12" fill="none" stroke="currentColor" stroke-width="7"/></svg><span class="sr">o</span></span>ne</span></a>
+    <nav aria-label="Main">
+      <a href="/" data-nav="home">Home</a>
+      <a href="/directories/" data-nav="directories" aria-current="page">Directories</a>
+      <a href="/contract-manufacturing-uk/" data-nav="contract-manufacturing-uk">Contract Manufacturing UK</a>
+      <a href="/drumbeat/" data-nav="drumbeat">Drumbeat</a>
+      <a href="/consultancy/" data-nav="consultancy">Consultancy</a>
+      <a href="/blog/" data-nav="blog">Blog</a>
+    </nav>
+  </div>
+</div>
+<main>
+<div class="pagewrap"><div class="wm-bg wheel" aria-hidden="true"></div>
+    <div class="wrap page">
+      <a class="back" href="/directories/">Directories</a>
+      <header class="big">
+        <span class="kind">Find a 3D printing service &middot; 3dpdirectory.co.uk</span>
+        <div class="brandmark" role="img" aria-label="3DP Directory"><span class="wm-cnc wm-3dp"><img class="cnc-logo cube-png" alt="" src="data:image/png;base64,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"><span>3DP <b>Directory</b></span></span></div>
+        <h1 class="intro">Find the UK 3D printing service that fits the part.</h1>
+        <p class="body"><a href="https://www.3dpdirectory.co.uk/">3DP Directory</a> lists UK 3D printing and additive manufacturing companies, from rapid prototypes to production parts.</p>
+      </header>
+      <h2 class="sub-h">Why use 3DP Directory</h2>
+      <ul class="points">
+        <li><strong>UK additive companies in one place</strong><span>Bureaux and manufacturers, without searching company by company.</span></li>
+        <li><strong>Compare like for like</strong><span>See each company's processes, materials and certification.</span></li>
+        <li><strong>From the team behind EMS Directory</strong><span>Built the same way as <a href="https://www.emsdirectory.co.uk/">EMS Directory</a>, our directory of UK contract electronics manufacturers.</span></li>
+      </ul>
+      <div class="cta-row">
+        <a class="cta" href="https://www.3dpdirectory.co.uk/">Find a service on 3DP Directory</a>
+      </div>
+    </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Our sites">
+      <a href="https://www.emsdirectory.co.uk/">EMS Directory</a>
+      <a href="https://www.cncdirectory.co.uk/">CNC Directory</a>
+      <a href="https://www.emcdirectory.co.uk/">EMC Directory</a>
+      <a href="https://www.pcbdirectory.co.uk/">PCB Directory</a>
+      <a href="https://www.3dpdirectory.co.uk/">3DP Directory</a>
+      <a href="https://www.essdirectory.co.uk/">ESS Directory</a>
+      <a href="https://www.mouldingdirectory.co.uk/">Moulding Directory</a>
+      <a href="https://www.contractmanufacturing.co.uk/">Contract Manufacturing UK</a>
+      <a href="/drumbeat/">Drumbeat</a>
+      <a href="/consultancy/">Consultancy</a>
+      <a href="/blog/">Blog</a>
+      <a class="li" href="https://www.linkedin.com/company/grindstoneltd/"><svg class="li-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>LinkedIn</span></a>
+      <a href="/privacy/">Privacy</a>
+      <button type="button" class="cookie-link" data-cookie-settings>Cookie settings</button>
+      <a class="foot-mail" href="mailto:enquiries@grindstone.ltd">enquiries@grindstone.ltd</a>
+    </nav>
+    <p class="legal">Grindstone Ltd &middot; Registered in England and Wales, company no. 17440074 &middot; Registered office: 8 Aldermans Hill, Hockley, Essex SS5 4RW &middot; ICO registration ZC285025</p>
+  </div>
+</footer>
+<div class="cookie-bar" role="region" aria-label="Cookies" hidden>
+  <p>We'd like to use Google Analytics cookies to see how people use this site. They're off unless you accept. <a href="/privacy/">Privacy notice</a></p>
+  <div class="cookie-btns"><button type="button" data-cookie="no">Decline</button><button type="button" class="yes" data-cookie="yes">Accept</button></div>
+</div>
+<script>(function(){var bar=document.querySelector('.cookie-bar');if(!bar)return;var v=null;try{v=localStorage.getItem('gs-cookies');}catch(e){}
+if(v!=='yes'&&v!=='no')bar.hidden=false;
+function set(c){try{localStorage.setItem('gs-cookies',c);}catch(e){}if(window.gtag)gtag('consent','update',{analytics_storage:c==='yes'?'granted':'denied'});
+if(c==='no'){document.cookie.split(';').forEach(function(k){k=k.split('=')[0].trim();if(k.indexOf('_ga')===0)['',location.hostname,'.'+location.hostname.replace(/^www\./,'')].forEach(function(d){document.cookie=k+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+(d?';domain='+d:'');});});}bar.hidden=true;}
+bar.addEventListener('click',function(e){var b=e.target.closest('[data-cookie]');if(b)set(b.getAttribute('data-cookie'));});
+document.addEventListener('click',function(e){if(e.target.closest('[data-cookie-settings]'))bar.hidden=false;});})();</script>
+</body>
+</html>

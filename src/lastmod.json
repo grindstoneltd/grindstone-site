@@ -1,6 +1,10 @@
 {
  "/": {
-  "hash": "15cd2e2390ab5e63",
+  "hash": "7e014f1ee3356e38",
+  "date": "2026-12-07"
+ },
+ "/directories/": {
+  "hash": "a30839d070d9d0cd",
   "date": "2026-12-07"
  },
  "/ems-directory/": {
@@ -17,6 +21,22 @@
  },
  "/contract-manufacturing-uk/": {
   "hash": "ca32584f81d89e83",
+  "date": "2026-12-07"
+ },
+ "/pcb-directory/": {
+  "hash": "eebe1742f7fea302",
+  "date": "2026-12-07"
+ },
+ "/3dp-directory/": {
+  "hash": "c5bb823a6bebcf44",
+  "date": "2026-12-07"
+ },
+ "/ess-directory/": {
+  "hash": "3d685b9b271618ae",
+  "date": "2026-12-07"
+ },
+ "/moulding-directory/": {
+  "hash": "eb70e4c85d2fb117",
   "date": "2026-12-07"
  },
  "/drumbeat/": {

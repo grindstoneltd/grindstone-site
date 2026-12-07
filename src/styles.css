@@ -101,8 +101,13 @@
   .wm-3dp b { color: var(--ddp-violet); }
   .wm-ess b { color: var(--ess-amber); }
   .wm-md b { color: #0e7c86; }
+  .mark-md { aspect-ratio: 1; }
+  .cards.cards-two { margin-top: 2rem; }
+  @media (min-width: 60rem) { .cards.cards-two:has(> .card:nth-child(5)) { grid-template-columns: repeat(2, 1fr); }
+    .cards.cards-two:has(> .card:nth-child(5)) > .card { grid-column: auto; } }
   @media (min-width: 60rem) and (max-width: 74rem) { .card .wm-md { font-size: 1.35rem; } }
   .cnc-logo { height: 1.55em; width: calc(1.55em * 500 / 574); color: var(--fg); flex: none; }
+  img.cube-png { width: auto; }
   /* four products: two by two rather than three and one */
   @media (min-width: 40rem) { .cards:has(> .card:nth-child(4)) { grid-template-columns: repeat(2, 1fr); } }
   /* Seven directories, Drumbeat and consultancy: three rows of three */
@@ -142,7 +147,7 @@
   @media (max-width: 52rem) { .drum-lockup { flex-wrap: wrap; width: auto; } .drum-lockup .dstrap { flex-basis: 100%; margin-left: 0; margin-top: .5rem; } }
   .card h3 .drum-card { display: inline-flex; align-items: center; gap: .3em; }
   .card h3 .drum-card .mk { width: 1.9rem; height: 1.9rem; flex: none; }
-  .big .wm-ems, .big .wm-drum { font-size: clamp(2.4rem, 7vw, 3.6rem); }
+  .big .wm-ems, .big .wm-cnc, .big .wm-drum { font-size: clamp(2.4rem, 7vw, 3.6rem); }
   .big .wm-service { font-size: clamp(2.8rem, 9vw, 5rem); }
 
   /* sub pages */

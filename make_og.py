@@ -47,6 +47,11 @@ def cards():
     yield "ems-directory", card(b.EMS_WM, "Find the UK EMS partner that fits the job.", "/ems-directory/")
     yield "cnc-directory", card(b.CNC_WM, "Find the UK machine shop that fits the job.", "/cnc-directory/")
     yield "emc-directory", card(b.EMC_WM, "Find the UK EMC test lab that fits the product.", "/emc-directory/")
+    yield "directories", card(MARK + '<span class="eyebrow">Directories</span>', "Find the UK supplier that fits the job.", "/directories/")
+    yield "pcb-directory", card(b.PCB_WM, "Find the UK PCB manufacturer that fits the board.", "/pcb-directory/")
+    yield "3dp-directory", card(b.DDP_WM, "Find the UK 3D printing service that fits the part.", "/3dp-directory/")
+    yield "ess-directory", card(b.ESS_WM, "Find the UK environmental test lab that fits the product.", "/ess-directory/")
+    yield "moulding-directory", card(b.MD_WM, "Find the UK moulder that fits the part.", "/moulding-directory/")
     yield "drumbeat", card(b.DRUM_WM + b.TM, "Keep every department in sync.", "/drumbeat/")
     yield "consultancy", card(MARK + '<span class="eyebrow">Consultancy</span>', "Contract manufacturing consultancy, remotely or on your shop floor.", "/consultancy/")
     yield "ai-readiness", card(MARK + '<span class="eyebrow">Free checklist</span>',
