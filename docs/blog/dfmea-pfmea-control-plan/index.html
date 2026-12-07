@@ -131,13 +131,14 @@
   .wm-pcb b { color: var(--pcb-plum); }
   .wm-3dp b { color: var(--ddp-violet); }
   .wm-ess b { color: var(--ess-amber); }
+  .wm-md b { color: #0e7c86; }
+  @media (min-width: 60rem) and (max-width: 74rem) { .card .wm-md { font-size: 1.35rem; } }
   .cnc-logo { height: 1.55em; width: calc(1.55em * 500 / 574); color: var(--fg); flex: none; }
   /* four products: two by two rather than three and one */
   @media (min-width: 40rem) { .cards:has(> .card:nth-child(4)) { grid-template-columns: repeat(2, 1fr); } }
-  /* Eight cards: the six directories in two rows of three, then Drumbeat and consultancy side by side */
+  /* Seven directories, Drumbeat and consultancy: three rows of three */
   @media (min-width: 60rem) { .cards:has(> .card:nth-child(5)) { grid-template-columns: repeat(6, 1fr); }
-    .cards:has(> .card:nth-child(5)) > .card { grid-column: span 2; }
-    .cards:has(> .card:nth-child(5)) > .card:nth-last-child(-n+2) { grid-column: span 3; } }
+    .cards:has(> .card:nth-child(5)) > .card { grid-column: span 2; } }
   @media (min-width: 40rem) and (max-width: 59.99rem) { .cards:has(> .card:nth-child(5)) > .card:last-child:nth-child(odd) { grid-column: 1 / -1; } }
   .wm-cm { font-family: "Montserrat", var(--font-ems); font-weight: 800; font-size: 1.5rem; letter-spacing: -.01em; line-height: 1.1; color: #0b2a5b; display: inline-flex; align-items: center; gap: .45em; white-space: nowrap; }
   .wm-cm .cm-logo { width: 1.4em; height: 1.4em; flex: none; }
@@ -606,6 +607,7 @@
       <a href="https://www.pcbdirectory.co.uk/">PCB Directory</a>
       <a href="https://www.3dpdirectory.co.uk/">3DP Directory</a>
       <a href="https://www.essdirectory.co.uk/">ESS Directory</a>
+      <a href="https://www.mouldingdirectory.co.uk/">Moulding Directory</a>
       <a href="https://www.contractmanufacturing.co.uk/">Contract Manufacturing UK</a>
       <a href="/drumbeat/">Drumbeat</a>
       <a href="/consultancy/">Consultancy</a>

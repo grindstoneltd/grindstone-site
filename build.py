@@ -97,7 +97,11 @@ ESS = "https://www.essdirectory.co.uk/"
 PCB_WM = '<span class="wm-cnc wm-pcb"><span>PCB <b>Directory</b></span></span>'
 DDP_WM = '<span class="wm-cnc wm-3dp"><span>3DP <b>Directory</b></span></span>'
 ESS_WM = '<span class="wm-cnc wm-ess"><span>ESS <b>Directory</b></span></span>'
-# Contract Manufacturing UK (front door to the six directories). NOT public yet: Engineering confirms launch, then set CM_LIVE = True
+# Moulding Directory, the seventh (live 7 Dec 2026): its 3D M mark (src/moulding-m.svg, Colin-approved) and teal
+MD = "https://www.mouldingdirectory.co.uk/"
+_MD_MARK = re.sub(r"<svg ", '<svg class="cnc-logo" aria-hidden="true" focusable="false" ', (ROOT / "src/moulding-m.svg").read_text(encoding="utf-8").strip(), count=1)
+MD_WM = '<span class="wm-cnc wm-md">' + _MD_MARK + '<span>Moulding <b>Directory</b></span></span>'
+# Contract Manufacturing UK (front door to the directories). NOT public yet: Engineering confirms launch, then set CM_LIVE = True
 # (or PREVIEW_CM=1 for a local preview). Final address is www (Engineering, 9 Nov 2026). Navy #0b2a5b, Montserrat 800, robot mark on the left.
 CM = "https://www.contractmanufacturing.co.uk/"
 CM_LIVE = True
@@ -120,7 +124,7 @@ PAGES = [
     {
         "id": "home", "path": "/", "nav": "Home",
         "title": "Grindstone | Cutting-edge solutions for contract manufacturing",
-        "description": "Grindstone runs EMS, CNC, EMC, PCB, 3DP and ESS Directory, builds Drumbeat sales and operations software, and offers hands-on consultancy for contract manufacturers.",
+        "description": "Grindstone runs EMS, CNC, EMC, PCB, 3DP, ESS and Moulding Directory, builds Drumbeat sales and operations software, and offers hands-on consultancy for contract manufacturers.",
         "jsonld": {"@context": "https://schema.org", **ORG,
                    "legalName": "Grindstone Ltd",
                    "identifier": {"@type": "PropertyValue", "propertyID": "Companies House company number", "value": "17440074"},
@@ -133,6 +137,7 @@ PAGES = [
                              *([{"@type": "Brand", "name": "Contract Manufacturing UK", "url": CM}] if SHOW_CM else []),
                              {"@type": "Brand", "name": "3DP Directory", "url": DDP},
                              {"@type": "Brand", "name": "ESS Directory", "url": ESS},
+                             {"@type": "Brand", "name": "Moulding Directory", "url": MD},
                              {"@type": "Brand", "name": "Drumbeat", "url": SITE + "/drumbeat/", "sameAs": [LI_DRUM]}]},
         "body": """
     <div class="home">
@@ -150,7 +155,7 @@ PAGES = [
           <span class="card-shadow" aria-hidden="true">""" + _CM_ROBOT.replace(' class="cm-logo"',"").replace('id="m"','id="m3"').replace("url(#m)","url(#m3)") + """</span>
           <span class="kind">Find a UK contract manufacturer</span>
           <h3><a href="{link:contract-manufacturing-uk}">""" + CM_WM + """</a></h3>
-          <p>Search 1,000+ UK contract manufacturing companies across six directories, or ask Chip to shortlist suppliers for your job and send your RFQ. Free.</p>
+          <p>Search 1,000+ UK contract manufacturing companies across seven directories, or ask Chip to shortlist suppliers for your job and send your RFQ. Free.</p>
           <div class="card-foot"><a class="more" href="{link:contract-manufacturing-uk}">More about Contract Manufacturing UK</a><a class="ext" href="{CM}">contractmanufacturing.co.uk</a></div>
         </article>""" if SHOW_CM else "") + """
         <article class="card">
@@ -188,6 +193,12 @@ PAGES = [
           <h3><a href="{ESS}">""" + ESS_WM + """</a></h3>
           <p>UK environmental test labs in one place, from climatic and vibration testing to IP, salt spray, sand and dust. Compare them on test, standard and accreditation.</p>
           <div class="card-foot"><a class="ext" href="{ESS}">essdirectory.co.uk</a></div>
+        </article>
+        <article class="card">
+          <span class="kind">Find a plastic injection moulder</span>
+          <h3><a href="{MD}">""" + MD_WM + """</a></h3>
+          <p>150+ UK plastic injection moulders and toolmakers in one place. Compare them on process, material, press size, certification and sector.</p>
+          <div class="card-foot"><a class="ext" href="{MD}">mouldingdirectory.co.uk</a></div>
         </article>
         <article class="card">
           <span class="kind">Sales and operations software</span>
@@ -305,9 +316,9 @@ PAGES = [
     *([{
         "id": "contract-manufacturing-uk", "path": "/contract-manufacturing-uk/", "nav": "Contract Manufacturing UK",
         "title": "Contract Manufacturing UK: find a UK contract manufacturer | Grindstone",
-        "description": "Search 1,000+ UK contract manufacturing companies across six directories, or ask Chip to shortlist suppliers for your job and send your RFQ. Free.",
+        "description": "Search 1,000+ UK contract manufacturing companies across seven directories, or ask Chip to shortlist suppliers for your job and send your RFQ. Free.",
         "jsonld": {"@context": "https://schema.org", "@type": "WebSite", "name": "Contract Manufacturing UK", "url": CM,
-                   "description": "Find UK contract manufacturing companies across six directories, with an assistant that shortlists suppliers and sends your RFQ.", "publisher": ORG},
+                   "description": "Find UK contract manufacturing companies across seven directories, with an assistant that shortlists suppliers and sends your RFQ.", "publisher": ORG},
         "body": """
     <div class="wrap page">
       <a class="back" href="{home}">Home</a>
@@ -315,12 +326,12 @@ PAGES = [
         <span class="kind">Find a UK contract manufacturer &middot; contractmanufacturing.co.uk</span>
         <div class="brandmark" role="img" aria-label="Contract Manufacturing UK">""" + CM_WM + """</div>
         <h1 class="intro">Find the right UK contract manufacturing partner. <span class="cm-red">Just ask Chip.</span></h1>
-        <p class="body"><a href="{CM}">Contract Manufacturing UK</a> brings our six UK directories together in one place: 1,000+ contract manufacturing companies,
+        <p class="body"><a href="{CM}">Contract Manufacturing UK</a> brings our seven UK directories together in one place: 1,000+ contract manufacturing companies,
           from electronics and PCBs to machining and 3D printing. Describe your job and Chip, our friendly robot, shortlists suppliers that fit and sends your RFQ.</p>
       </header>
       <h2 class="sub-h">Why use Contract Manufacturing UK</h2>
       <ul class="points">
-        <li><strong>One search, six directories</strong><span>Electronics, CNC machining, EMC testing, PCB fabrication, 3D printing and environmental testing.</span></li>
+        <li><strong>One search, seven directories</strong><span>Electronics, CNC machining, EMC testing, PCB fabrication, 3D printing, environmental testing and plastic moulding.</span></li>
         <li><strong>Just ask Chip</strong><span>Tell it about the job in plain English. It shortlists companies that fit and sends your RFQ for you.</span></li>
         <li><strong>Free for buyers</strong><span>No charge to search, shortlist or send an RFQ.</span></li>
         <li><strong>No searching company by company</strong><span>Find UK contract manufacturers in one place, then send your RFQ without leaving the page.</span></li>
@@ -908,7 +919,8 @@ FOOTER = """
       <a href="{EMC}">EMC Directory</a>""" if EMC_LIVE else "") + """
       <a href="{PCB}">PCB Directory</a>
       <a href="{DDP}">3DP Directory</a>
-      <a href="{ESS}">ESS Directory</a>""" + ("""
+      <a href="{ESS}">ESS Directory</a>
+      <a href="{MD}">Moulding Directory</a>""" + ("""
       <a href="{CM}">Contract Manufacturing UK</a>""" if SHOW_CM else "") + """
       <a href="{drum_page}">Drumbeat</a>
       <a href="{gemba_page}">Consultancy</a>
@@ -955,7 +967,7 @@ def header(links, current):
 def fill(text, links):
     return (text.replace("{home}", links["home"]).replace("{ems_page}", links["ems-directory"])
             .replace("{drum_page}", links["drumbeat"]).replace("{gemba_page}", links["consultancy"])
-            .replace("{EMS}", EMS).replace("{CNC}", CNC).replace("{EMC}", EMC).replace("{PCB}", PCB).replace("{DDP}", DDP).replace("{ESS}", ESS).replace("{CM}", CM).replace("{DRUM}", DRUM).replace("{LINKEDIN}", LINKEDIN).replace("{LI_EMS}", LI_EMS).replace("{LI_DRUM}", LI_DRUM).replace("{LI_COLIN}", LI_COLIN).replace("{DEMO}", DEMO).replace("{READINESS_URL}", READINESS_URL))
+            .replace("{EMS}", EMS).replace("{CNC}", CNC).replace("{EMC}", EMC).replace("{PCB}", PCB).replace("{DDP}", DDP).replace("{ESS}", ESS).replace("{CM}", CM).replace("{MD}", MD).replace("{DRUM}", DRUM).replace("{LINKEDIN}", LINKEDIN).replace("{LI_EMS}", LI_EMS).replace("{LI_DRUM}", LI_DRUM).replace("{LI_COLIN}", LI_COLIN).replace("{DEMO}", DEMO).replace("{READINESS_URL}", READINESS_URL))
 
 
 def fill_links(text, links):
