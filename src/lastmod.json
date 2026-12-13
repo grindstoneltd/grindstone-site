@@ -48,11 +48,15 @@
   "date": "2026-11-02"
  },
  "/blog/": {
-  "hash": "c5388eb39f5fff43",
+  "hash": "f5d2dc5059d864e0",
   "date": "2026-12-13"
  },
  "/blog/moulding-directory-is-live/": {
   "hash": "f541afda195345b8",
+  "date": "2026-12-07"
+ },
+ "/blog/chip-on-all-seven-directories/": {
+  "hash": "1cdb9a73e8731f34",
   "date": "2026-12-07"
  },
  "/blog/visual-management-one-question-per-board/": {
