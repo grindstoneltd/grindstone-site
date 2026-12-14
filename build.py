@@ -481,10 +481,11 @@ PAGES = [
       </div>
 
       <div class="experience">
+        <img class="exp-mark" src="/sea-harrier-fa2.webp" width="1100" height="677" loading="lazy" alt="">
         <p class="big-figure">30+ <span>years</span></p>
         <div class="bio">
           <h2 class="bio-name">Colin Astbury</h2>
-          <p>Colin began his career in 1992 as an aircraft engineer in the Royal Navy's Fleet Air Arm, working on FRS1 and FA2 Sea Harriers, and
+          <p>Colin began his career in 1992 as an aircraft engineer in the Royal Navy's Fleet Air Arm, working on FRS1 and FA2 Sea Harriers with 800 Naval Air Squadron, and
             served as a weapons engineer in the Gulf and the former Yugoslavia. He then spent 18 years at TT Electronics plc, progressing through test
             engineering, quality, production and project management to lead sales for the UK, Ireland and Northern Europe.</p>
           <p>He went on to manage EMEA accounts for Joyson Safety Systems, a global Tier 1 automotive supplier, before returning to
@@ -492,6 +493,7 @@ PAGES = [
           <p>His experience covers quality, NPI, production and commercial leadership, on both sides of the customer and supplier
             relationship, across automotive, industrial, aerospace and defence, medical and rail.</p>
           <a class="li li-page" href="{LI_COLIN}">""" + LI_ICON + """<span>Connect with Colin on LinkedIn</span></a>
+          <p class="exp-credit">Background: Sea Harrier FA2 of 801 Squadron. Photo: LA(PHOT) Billy Bunting/MOD, <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/">OGL v1.0</a></p>
         </div>
       </div>
 
@@ -1194,6 +1196,7 @@ def build_dist():
     (out / "blog-images").mkdir(exist_ok=True)
     for img in (ROOT / "src/blog-images").glob("*"):
         shutil.copy(img, out / "blog-images" / img.name)
+    shutil.copy(ROOT / "src/sea-harrier-fa2.webp", out / "sea-harrier-fa2.webp")
     (out / "og").mkdir(exist_ok=True)
     for img in (ROOT / "src/og").glob("*.png"):
         shutil.copy(img, out / "og" / img.name)

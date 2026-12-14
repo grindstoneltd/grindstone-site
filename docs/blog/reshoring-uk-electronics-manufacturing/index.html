@@ -395,6 +395,12 @@
   /* named bio inside the 30 years panel */
   .experience { align-items: start; }
   .bio { display: grid; gap: .7rem; min-width: 0; }
+  /* FA2 cut out of the MOD photo: a faint shadow image behind the bio that breaks out of the card */
+  body:has(.exp-mark) { overflow-x: clip; }
+  .experience { position: relative; isolation: isolate; }
+  .exp-mark { position: absolute; z-index: -1; right: max(-6rem, calc((100% - 100vw) / 2)); top: 50%; translate: 0 -50%; width: 58rem; max-width: none; height: auto; pointer-events: none; opacity: .15; }
+  @media (max-width: 34rem) { .exp-mark { right: auto; left: 50%; translate: -50% -50%; width: 108%; } }
+  .experience .bio .exp-credit { font-size: .75rem; line-height: 1.4; color: var(--muted); }
   .bio-name { font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; line-height: 1.2; }
   .bio p { color: var(--fg); font-size: 1.05rem; line-height: 1.6; max-width: 70ch; }
   .bio .li-page { margin-top: .2rem; }
