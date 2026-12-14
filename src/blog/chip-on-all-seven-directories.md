@@ -7,7 +7,7 @@ kind: News
 description: Chip, the free AI sourcing assistant from Contract Manufacturing UK, is now on every page of our seven directories. Describe the job in plain English and he'll shortlist UK companies and send your RFQ.
 ---
 
-On 7 December 2026, Grindstone Ltd put Chip, the AI sourcing assistant from [Contract Manufacturing UK](https://www.contractmanufacturing.co.uk/), on every page of our seven specialist directories: EMS Directory, PCB Directory, CNC Directory, 3DP Directory, EMC Directory, ESS Directory and the new Moulding Directory. Between them they list 1,850+ UK companies. Until then, Chip was on the Contract Manufacturing UK home page only.
+On 7 December 2026, Grindstone Ltd put Chip, the AI sourcing assistant from [Contract Manufacturing UK](https://www.contractmanufacturing.co.uk/), on every page of our seven specialist directories: EMS Directory, PCB Directory, CNC Directory, 3DP Directory, EMC Directory, ESS Directory and the new Moulding Directory. Between them they have 1,850+ listings of UK companies. Until then, Chip was on the Contract Manufacturing UK home page only.
 
 Click "Ask Chip" on any of the directories and describe what you need made or tested in plain English, for example "500 anodised aluminium brackets, CNC machined, near Leeds". He asks a few questions, such as quantities, dates and any certifications you need, then shortlists suitable UK companies. With your agreement, he builds a request for quotation and sends it to the companies that fit best, and they reply to you directly. If you'd rather make contact yourself, he'll email you the links instead.
 
