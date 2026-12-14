@@ -484,11 +484,11 @@ PAGES = [
         <p class="big-figure">30+ <span>years</span></p>
         <div class="bio">
           <h2 class="bio-name">Colin Astbury</h2>
-          <p>Colin began his career in 1992 as an aircraft engineer in the Royal Navy's Fleet Air Arm, working on Sea Harriers, and
+          <p>Colin began his career in 1992 as an aircraft engineer in the Royal Navy's Fleet Air Arm, working on FRS1 and FA2 Sea Harriers, and
             served as a weapons engineer in the Gulf and the former Yugoslavia. He then spent 18 years at TT Electronics plc, progressing through test
             engineering, quality, production and project management to lead sales for the UK, Ireland and Northern Europe.</p>
           <p>He went on to manage EMEA accounts for Joyson Safety Systems, a global Tier 1 automotive supplier, before returning to
-            operations as operations manager at DVR Ltd (now Note Basildon) and Leonardo.</p>
+            operations as operations manager at DVR Ltd (now Note Basildon) and latterly at Leonardo UK.</p>
           <p>His experience covers quality, NPI, production and commercial leadership, on both sides of the customer and supplier
             relationship, across automotive, industrial, aerospace and defence, medical and rail.</p>
           <a class="li li-page" href="{LI_COLIN}">""" + LI_ICON + """<span>Connect with Colin on LinkedIn</span></a>
