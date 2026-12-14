@@ -9,6 +9,8 @@ description: Grindstone Ltd has launched Moulding Directory, where you can compa
 
 Grindstone Ltd launched [Moulding Directory](https://www.mouldingdirectory.co.uk/) on 7 December 2026. It lists 300+ UK plastic injection moulders and toolmakers, and is the seventh specialist directory on Contract Manufacturing UK, alongside our directories for electronics manufacturing, PCBs, CNC machining, 3D printing, EMC testing and environmental testing.
 
+![A steel injection mould tool: Moulding Directory lists UK moulders and toolmakers by process, press size, materials and tooling](/blog-images/moulding-directory-is-live.jpg)
+
 Two moulders can both say "injection moulding" and do very different work. One runs small presses on polypropylene parts and buys its tools in; another runs large presses on glass-filled nylon, with its own toolroom and a quality system for automotive work. Moulding Directory shows the details that decide the fit in the same layout on every listing, and lets you filter on them:
 
 - **Moulding processes**, from standard injection moulding to insert moulding and overmoulding, two-shot (2K), cleanroom and medical, large-part, micro and gas-assist moulding
